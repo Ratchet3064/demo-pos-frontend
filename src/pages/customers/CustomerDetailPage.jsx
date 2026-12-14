@@ -8,10 +8,13 @@ import { LoadingState } from '@/components/common/LoadingState'
 import { MessagePanel } from '@/components/common/MessagePanel'
 import { MoneyText } from '@/components/common/MoneyText'
 import { PageHeader } from '@/components/common/PageHeader'
+import { Pagination } from '@/components/common/Pagination'
 import { StatusBadge } from '@/components/common/StatusBadge'
+import { OrderTable } from '@/components/orders/OrderTable'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useCustomer } from '@/hooks/queries/useCustomers'
+import { useCustomerOrders } from '@/hooks/queries/useOrders'
 import { useAuth } from '@/hooks/useAuth'
 import { CustomerStatusDialog } from '@/pages/customers/components/CustomerStatusDialog'
 import { formatDate } from '@/utils/formatDate'
@@ -37,6 +40,41 @@ function Stat({ label, children }) {
         <p className="mt-1 text-2xl font-semibold tabular-nums">{children}</p>
       </CardContent>
     </Card>
+  )
+}
+
+const ORDERS_PAGE_SIZE = 10
+
+function CustomerOrders({ customer }) {
+  const [page, setPage] = useState(0)
+  const ordersQuery = useCustomerOrders(customer.id, { page, size: ORDERS_PAGE_SIZE })
+
+  if (ordersQuery.isPending) {
+    return <LoadingState label="Loading orders…" />
+  }
+  if (ordersQuery.isError) {
+    return <ErrorState error={ordersQuery.error} onRetry={ordersQuery.refetch} title="Orders could not be loaded" />
+  }
+  const data = ordersQuery.data
+  if (data.content.length === 0) {
+    return (
+      <MessagePanel icon={ReceiptText} title="No orders yet">
+        Sales to {customer.name} will be listed here.
+      </MessagePanel>
+    )
+  }
+  return (
+    <div className="space-y-4">
+      <OrderTable orders={data.content} compact backTo={`/customers/${customer.id}`} />
+      <Pagination
+        page={data.page}
+        size={data.size}
+        totalPages={data.totalPages}
+        totalElements={data.totalElements}
+        itemLabel="orders"
+        onPageChange={setPage}
+      />
+    </div>
   )
 }
 
@@ -131,10 +169,7 @@ export default function CustomerDetailPage() {
               <CardDescription>Completed and voided orders, newest first.</CardDescription>
             </CardHeader>
             <CardContent>
-              {/* The order list arrives with the orders feature; until then nobody has orders. */}
-              <MessagePanel icon={ReceiptText} title="No orders yet">
-                Sales to {customer.name} will be listed here.
-              </MessagePanel>
+              <CustomerOrders customer={customer} />
             </CardContent>
           </Card>
         </div>

@@ -9,4 +9,7 @@ export const customerApi = {
   create: (body) => axiosClient.post('/customers', body).then((r) => r.data),
   update: (id, body) => axiosClient.put(`/customers/${id}`, body).then((r) => r.data),
   setStatus: (id, active) => axiosClient.patch(`/customers/${id}/status`, { active }),
+  /** The customer's completed and voided orders, newest first. */
+  orders: (id, params) =>
+    axiosClient.get(`/customers/${id}/orders`, { params: cleanParams(params) }).then((r) => r.data),
 }

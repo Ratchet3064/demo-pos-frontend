@@ -15,10 +15,16 @@ export const queryKeys = {
     all: ['customers'],
     list: (params) => ['customers', 'list', params],
     detail: (id) => ['customers', 'detail', String(id)],
+    orders: (id, params) => ['customers', 'orders', String(id), params],
   },
   orders: {
     all: ['orders'],
+    list: (params) => ['orders', 'list', params],
     detail: (id) => ['orders', 'detail', String(id)],
+  },
+  users: {
+    all: ['users'],
+    list: ['users', 'list'],
   },
   settings: {
     shop: ['settings', 'shop'],
