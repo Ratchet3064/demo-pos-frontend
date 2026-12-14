@@ -55,7 +55,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm">
         <CardHeader className="items-center text-center">
           <h1 className="mb-1">
-            <BrandLogo className="text-5xl" />
+            <BrandLogo className="text-6xl" />
           </h1>
           <CardDescription>Log in to start selling</CardDescription>
         </CardHeader>

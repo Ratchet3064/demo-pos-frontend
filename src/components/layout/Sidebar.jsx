@@ -22,7 +22,7 @@ export function Sidebar({ onNavigate }) {
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="flex h-14 items-center gap-2 border-b px-4">
-        <BrandLogo className="text-2xl" />
+        <BrandLogo className="text-3xl" />
       </div>
 
       <nav className="flex-1 space-y-5 overflow-y-auto p-3">
