@@ -37,8 +37,8 @@ const router = createBrowserRouter([
             children: [
               { path: 'items/new', lazy: page(() => import('@/pages/items/ItemFormPage')) },
               { path: 'items/:id/edit', lazy: page(() => import('@/pages/items/ItemFormPage')) },
-              { path: 'reports/revenue', element: <ComingSoonPage title="Revenue & Profit" /> },
-              { path: 'reports/low-stock', element: <ComingSoonPage title="Low Stock" /> },
+              { path: 'reports/revenue', lazy: page(() => import('@/pages/reports/RevenueReportPage')) },
+              { path: 'reports/low-stock', lazy: page(() => import('@/pages/reports/LowStockReportPage')) },
               { path: 'users', element: <ComingSoonPage title="Users" /> },
               { path: 'settings', element: <ComingSoonPage title="Shop Settings" /> },
             ],

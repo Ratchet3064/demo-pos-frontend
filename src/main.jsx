@@ -21,7 +21,7 @@ createRoot(document.getElementById('root')).render(
         </CartProvider>
       </AuthProvider>
       {/* The app has no dark mode yet, so toasts must not follow the OS theme */}
-      <Toaster theme="light" richColors position="bottom-right" />
+      <Toaster theme="light" richColors position="bottom-right" className="print:hidden" />
     </QueryClientProvider>
   </StrictMode>,
 )
