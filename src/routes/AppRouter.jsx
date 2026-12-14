@@ -6,13 +6,12 @@ import { ROLES } from '@/constants/roles'
 import LoginPage from '@/pages/auth/LoginPage'
 import DashboardPage from '@/pages/dashboard/DashboardPage'
 import NotFoundPage from '@/pages/errors/NotFoundPage'
-import ComingSoonPage from '@/pages/placeholder/ComingSoonPage'
 import { ProtectedRoute } from '@/routes/ProtectedRoute'
 
 /** Code-split a page: its JS is downloaded the first time the route is opened. */
 const page = (load) => async () => ({ Component: (await load()).default })
 
-// Route table from spec §8.1. ComingSoonPage marks screens added by later feature branches.
+// Route table from spec §8.1.
 const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   {
@@ -39,8 +38,8 @@ const router = createBrowserRouter([
               { path: 'items/:id/edit', lazy: page(() => import('@/pages/items/ItemFormPage')) },
               { path: 'reports/revenue', lazy: page(() => import('@/pages/reports/RevenueReportPage')) },
               { path: 'reports/low-stock', lazy: page(() => import('@/pages/reports/LowStockReportPage')) },
-              { path: 'users', element: <ComingSoonPage title="Users" /> },
-              { path: 'settings', element: <ComingSoonPage title="Shop Settings" /> },
+              { path: 'users', lazy: page(() => import('@/pages/users/UserListPage')) },
+              { path: 'settings', lazy: page(() => import('@/pages/settings/ShopSettingsPage')) },
             ],
           },
 
