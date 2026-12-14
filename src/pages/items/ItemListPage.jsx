@@ -16,7 +16,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { useDebounce } from '@/hooks/useDebounce'
 import { ItemFilters } from '@/pages/items/components/ItemFilters'
 import { ItemTable } from '@/pages/items/components/ItemTable'
-import { StockAdjustDialog } from '@/pages/items/components/StockAdjustDialog'
+import { StockAdjustDialog } from '@/components/items/StockAdjustDialog'
 
 const PAGE_SIZE = 20
 const STATUS_TO_ACTIVE = { active: true, inactive: false, all: undefined }

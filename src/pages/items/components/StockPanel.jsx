@@ -4,7 +4,7 @@ import { PackagePlus } from 'lucide-react'
 import { StockBadge } from '@/components/common/StockBadge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { StockAdjustDialog } from '@/pages/items/components/StockAdjustDialog'
+import { StockAdjustDialog } from '@/components/items/StockAdjustDialog'
 
 /** Current stock of one item, with the Adjust stock action. */
 export function StockPanel({ item }) {
