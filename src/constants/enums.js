@@ -1,5 +1,13 @@
 // Mirrors backend enums.
 
+export const DISCOUNT_TYPES = Object.freeze({ NONE: 'NONE', PERCENTAGE: 'PERCENTAGE', FIXED: 'FIXED' })
+
+export const PAYMENT_METHODS = Object.freeze({ CASH: 'CASH', CARD: 'CARD' })
+
+export const PAYMENT_METHOD_LABELS = Object.freeze({ CASH: 'Cash', CARD: 'Card' })
+
+export const ORDER_STATUS = Object.freeze({ COMPLETED: 'COMPLETED', VOIDED: 'VOIDED' })
+
 export const STOCK_MOVEMENT_TYPES = Object.freeze({
   SALE: 'SALE',
   VOID_RETURN: 'VOID_RETURN',

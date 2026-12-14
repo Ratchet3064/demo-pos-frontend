@@ -16,4 +16,11 @@ export const queryKeys = {
     list: (params) => ['customers', 'list', params],
     detail: (id) => ['customers', 'detail', String(id)],
   },
+  orders: {
+    all: ['orders'],
+    detail: (id) => ['orders', 'detail', String(id)],
+  },
+  settings: {
+    shop: ['settings', 'shop'],
+  },
 }
