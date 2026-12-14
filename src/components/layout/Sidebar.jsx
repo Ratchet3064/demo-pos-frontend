@@ -1,6 +1,6 @@
-import { Store } from 'lucide-react'
 import { NavLink } from 'react-router'
 
+import { BrandLogo } from '@/components/common/BrandLogo'
 import { Badge } from '@/components/ui/badge'
 import { NAV_SECTIONS } from '@/constants/navigation'
 import { useLowStockCount } from '@/hooks/queries/useItems'
@@ -22,10 +22,7 @@ export function Sidebar({ onNavigate }) {
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="flex h-14 items-center gap-2 border-b px-4">
-        <div className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-          <Store className="size-4" />
-        </div>
-        <span className="font-semibold">Demo POS</span>
+        <BrandLogo className="text-3xl" />
       </div>
 
       <nav className="flex-1 space-y-5 overflow-y-auto p-3">

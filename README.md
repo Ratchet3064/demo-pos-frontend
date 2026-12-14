@@ -1,4 +1,4 @@
-# Demo POS — Frontend
+# MOJO — Frontend
 
 React 19 + Vite single-page app for the demo Point of Sale system. It talks to the Spring Boot API in `../pos-backend`.
 

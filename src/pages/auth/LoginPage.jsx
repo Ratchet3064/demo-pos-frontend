@@ -1,14 +1,15 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
-import { AlertCircle, Loader2, Store } from 'lucide-react'
+import { AlertCircle, Loader2 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { Navigate, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 
+import { BrandLogo } from '@/components/common/BrandLogo'
 import { TextField } from '@/components/forms/TextField'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { FieldGroup } from '@/components/ui/field'
 import { useAuth } from '@/hooks/useAuth'
 import { loginSchema } from '@/schemas/loginSchema'
@@ -53,10 +54,9 @@ export default function LoginPage() {
     <div className="flex min-h-svh items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-sm">
         <CardHeader className="items-center text-center">
-          <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Store className="size-6" />
-          </div>
-          <CardTitle className="text-xl">Demo POS</CardTitle>
+          <h1 className="mb-1">
+            <BrandLogo className="text-6xl" />
+          </h1>
           <CardDescription>Log in to start selling</CardDescription>
         </CardHeader>
         <CardContent>
