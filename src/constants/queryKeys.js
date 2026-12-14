@@ -11,4 +11,9 @@ export const queryKeys = {
     movements: (id, params) => ['items', 'movements', String(id), params],
     lowStockCount: ['items', 'low-stock-count'],
   },
+  customers: {
+    all: ['customers'],
+    list: (params) => ['customers', 'list', params],
+    detail: (id) => ['customers', 'detail', String(id)],
+  },
 }
