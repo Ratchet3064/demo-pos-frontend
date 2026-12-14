@@ -1,13 +1,18 @@
 import { Store } from 'lucide-react'
 import { NavLink } from 'react-router'
 
+import { Badge } from '@/components/ui/badge'
 import { NAV_SECTIONS } from '@/constants/navigation'
+import { useLowStockCount } from '@/hooks/queries/useItems'
 import { useAuth } from '@/hooks/useAuth'
 import { cn } from '@/lib/utils'
 
-/** Role-aware navigation. `onNavigate` closes the mobile drawer after a click. */
+const LOW_STOCK_PATH = '/reports/low-stock'
+
+/** Role-aware navigation with the low-stock count badge (admins). `onNavigate` closes the mobile drawer. */
 export function Sidebar({ onNavigate }) {
   const { hasRole } = useAuth()
+  const { data: lowStockCount = 0 } = useLowStockCount()
 
   const sections = NAV_SECTIONS.map((section) => ({
     ...section,
@@ -45,6 +50,11 @@ export function Sidebar({ onNavigate }) {
               >
                 <Icon className="size-4" />
                 {label}
+                {to === LOW_STOCK_PATH && lowStockCount > 0 && (
+                  <Badge variant="destructive" className="ml-auto tabular-nums" aria-label={`${lowStockCount} low-stock items`}>
+                    {lowStockCount}
+                  </Badge>
+                )}
               </NavLink>
             ))}
           </div>
