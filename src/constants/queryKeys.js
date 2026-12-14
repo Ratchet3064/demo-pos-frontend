@@ -22,6 +22,12 @@ export const queryKeys = {
     list: (params) => ['orders', 'list', params],
     detail: (id) => ['orders', 'detail', String(id)],
   },
+  reports: {
+    all: ['reports'],
+    dashboard: ['reports', 'dashboard'],
+    revenue: (params) => ['reports', 'revenue', params],
+    lowStock: (params) => ['reports', 'low-stock', params],
+  },
   users: {
     all: ['users'],
     list: ['users', 'list'],
