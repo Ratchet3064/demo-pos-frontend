@@ -1,11 +1,5 @@
 import { axiosClient } from '@/api/axiosClient'
-
-/** Drops empty filter values so they are not sent as `?category=`. */
-function cleanParams(params = {}) {
-  return Object.fromEntries(
-    Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== ''),
-  )
-}
+import { cleanParams } from '@/api/cleanParams'
 
 export const itemApi = {
   /** @returns {Promise<{content, page, size, totalElements, totalPages}>} */
