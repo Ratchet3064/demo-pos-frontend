@@ -27,8 +27,8 @@ const router = createBrowserRouter([
           { path: 'orders', element: <ComingSoonPage title="Orders" /> },
           { path: 'orders/:id', element: <ComingSoonPage title="Order details" /> },
           { path: 'items', lazy: page(() => import('@/pages/items/ItemListPage')) },
-          { path: 'customers', element: <ComingSoonPage title="Customers" /> },
-          { path: 'customers/:id', element: <ComingSoonPage title="Customer details" /> },
+          { path: 'customers', lazy: page(() => import('@/pages/customers/CustomerListPage')) },
+          { path: 'customers/:id', lazy: page(() => import('@/pages/customers/CustomerDetailPage')) },
 
           // Admin only
           {
