@@ -4,11 +4,12 @@ import { itemApi } from '@/api/itemApi'
 import { queryKeys } from '@/constants/queryKeys'
 import { useAuth } from '@/hooks/useAuth'
 
-export function useItems(params) {
+export function useItems(params, { enabled = true } = {}) {
   return useQuery({
     queryKey: queryKeys.items.list(params),
     queryFn: () => itemApi.list(params),
     placeholderData: keepPreviousData,
+    enabled,
   })
 }
 

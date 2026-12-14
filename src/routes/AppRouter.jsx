@@ -23,9 +23,10 @@ const router = createBrowserRouter([
         children: [
           // Any logged-in user
           { index: true, element: <DashboardPage /> },
-          { path: 'pos', element: <ComingSoonPage title="POS / Checkout" /> },
+          { path: 'pos', lazy: page(() => import('@/pages/pos/PosPage')) },
           { path: 'orders', element: <ComingSoonPage title="Orders" /> },
           { path: 'orders/:id', element: <ComingSoonPage title="Order details" /> },
+          { path: 'orders/:id/receipt', lazy: page(() => import('@/pages/orders/ReceiptPrintPage')) },
           { path: 'items', lazy: page(() => import('@/pages/items/ItemListPage')) },
           { path: 'customers', lazy: page(() => import('@/pages/customers/CustomerListPage')) },
           { path: 'customers/:id', lazy: page(() => import('@/pages/customers/CustomerDetailPage')) },
