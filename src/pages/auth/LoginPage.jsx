@@ -9,9 +9,8 @@ import { BrandLogo } from '@/components/common/BrandLogo'
 import { TextField } from '@/components/forms/TextField'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { FieldGroup } from '@/components/ui/field'
-import { APP_NAME } from '@/constants/app'
 import { useAuth } from '@/hooks/useAuth'
 import { loginSchema } from '@/schemas/loginSchema'
 
@@ -55,8 +54,9 @@ export default function LoginPage() {
     <div className="flex min-h-svh items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-sm">
         <CardHeader className="items-center text-center">
-          <BrandLogo className="mx-auto mb-2 size-14 rounded-xl" />
-          <CardTitle className="text-xl tracking-wide">{APP_NAME}</CardTitle>
+          <h1 className="mb-1">
+            <BrandLogo className="text-5xl" />
+          </h1>
           <CardDescription>Log in to start selling</CardDescription>
         </CardHeader>
         <CardContent>
