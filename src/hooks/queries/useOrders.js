@@ -39,6 +39,7 @@ export function useCheckout() {
       queryClient.invalidateQueries({ queryKey: queryKeys.items.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.customers.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.orders.all, refetchType: 'none' })
+      queryClient.invalidateQueries({ queryKey: queryKeys.reports.all, refetchType: 'none' })
     },
   })
 }
@@ -53,6 +54,7 @@ export function useVoidOrder() {
       queryClient.invalidateQueries({ queryKey: queryKeys.orders.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.items.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.customers.all })
+      queryClient.invalidateQueries({ queryKey: queryKeys.reports.all })
     },
   })
 }

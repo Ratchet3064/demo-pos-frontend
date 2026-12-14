@@ -50,10 +50,16 @@ export function useLowStockCount() {
   })
 }
 
-/** Any item change can affect lists, details, categories, low-stock counts and movements. */
+/**
+ * Any item change can affect lists, details, categories, low-stock counts and movements, and the
+ * low-stock report and dashboard count.
+ */
 function useInvalidateItems() {
   const queryClient = useQueryClient()
-  return () => queryClient.invalidateQueries({ queryKey: queryKeys.items.all })
+  return () => {
+    queryClient.invalidateQueries({ queryKey: queryKeys.items.all })
+    queryClient.invalidateQueries({ queryKey: queryKeys.reports.all })
+  }
 }
 
 export function useCreateItem() {
