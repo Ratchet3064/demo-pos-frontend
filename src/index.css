@@ -128,3 +128,14 @@
     @apply font-sans;
     }
 }
+/* Bill printing (spec §4.7). Only active on the receipt page (body.receipt-print): the app shell
+   is already hidden with print:hidden, and the 72 mm bill is centred, so the same layout prints
+   on 80 mm thermal paper and on A4. */
+@media print {
+  body.receipt-print {
+    background: white;
+  }
+  @page {
+    margin: 4mm;
+  }
+}

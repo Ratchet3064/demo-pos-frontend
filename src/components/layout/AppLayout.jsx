@@ -10,7 +10,8 @@ export function AppLayout() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <div className="min-h-svh bg-muted/40 lg:grid lg:grid-cols-[16rem_1fr]">
+    // print:block: the sidebar is hidden when printing, so drop its grid column too
+    <div className="min-h-svh bg-muted/40 lg:grid lg:grid-cols-[16rem_1fr] print:block print:bg-white">
       <aside className="hidden border-r lg:sticky lg:top-0 lg:block lg:h-svh print:hidden">
         <Sidebar />
       </aside>
