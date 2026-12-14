@@ -24,8 +24,8 @@ const router = createBrowserRouter([
           // Any logged-in user
           { index: true, element: <DashboardPage /> },
           { path: 'pos', lazy: page(() => import('@/pages/pos/PosPage')) },
-          { path: 'orders', element: <ComingSoonPage title="Orders" /> },
-          { path: 'orders/:id', element: <ComingSoonPage title="Order details" /> },
+          { path: 'orders', lazy: page(() => import('@/pages/orders/OrderListPage')) },
+          { path: 'orders/:id', lazy: page(() => import('@/pages/orders/OrderDetailPage')) },
           { path: 'orders/:id/receipt', lazy: page(() => import('@/pages/orders/ReceiptPrintPage')) },
           { path: 'items', lazy: page(() => import('@/pages/items/ItemListPage')) },
           { path: 'customers', lazy: page(() => import('@/pages/customers/CustomerListPage')) },
