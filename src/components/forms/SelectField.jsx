@@ -4,7 +4,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
 /** shadcn Select bound to React Hook Form. `options`: [{ value, label }]. */
-export function SelectField({ control, name, label, options, placeholder = 'Select…', description, id }) {
+export function SelectField({ control, name, label, options, placeholder = 'Select…', description, id, disabled }) {
   const inputId = id ?? name
   return (
     <Controller
@@ -13,7 +13,7 @@ export function SelectField({ control, name, label, options, placeholder = 'Sele
       render={({ field, fieldState }) => (
         <Field data-invalid={fieldState.invalid}>
           <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
-          <Select value={field.value} onValueChange={field.onChange}>
+          <Select value={field.value} onValueChange={field.onChange} disabled={disabled}>
             <SelectTrigger id={inputId} className="w-full" aria-invalid={fieldState.invalid} onBlur={field.onBlur}>
               <SelectValue placeholder={placeholder} />
             </SelectTrigger>
