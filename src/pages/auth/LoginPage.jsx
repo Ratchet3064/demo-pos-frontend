@@ -26,7 +26,9 @@ export default function LoginPage() {
   const form = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: { username: '', password: '' },
-    mode: 'onTouched',
+    // Validate on submit, then live while correcting. Validating on blur would insert error
+    // text that moves the submit button between mouse-down and mouse-up, swallowing the click.
+    mode: 'onSubmit',
   })
 
   const loginMutation = useMutation({

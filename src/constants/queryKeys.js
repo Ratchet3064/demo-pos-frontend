@@ -3,4 +3,12 @@ export const queryKeys = {
   auth: {
     me: ['auth', 'me'],
   },
+  items: {
+    all: ['items'],
+    list: (params) => ['items', 'list', params],
+    detail: (id) => ['items', 'detail', String(id)],
+    categories: ['items', 'categories'],
+    movements: (id, params) => ['items', 'movements', String(id), params],
+    lowStockCount: ['items', 'low-stock-count'],
+  },
 }
